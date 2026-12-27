@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdlib>
 #include <utility>
 
 struct Pos {
@@ -12,5 +13,6 @@ struct Pos {
 struct Move {
     Pos from, to;
 
+    bool hasMoved() const { return from != to; }
     std::pair<int,int> getDeltas() const { return {to.x - from.x, to.y - from.y}; }
 };

@@ -1,9 +1,5 @@
 #pragma once
 
-#include <cstddef>
-#include <cstdlib>
-#include <cmath>
-
 #include "Types.h"
 
 class Board;
@@ -21,7 +17,5 @@ public:
     virtual bool canMove(const Move& move, const Board& board) const;  // conditional behavior on board state
 
     void setPos(Pos newPos) { pos = newPos; }
-    Pos getPos() const { return pos; }
-
-    bool getColor() const { return color; }
+    Pos getPos() const { return pos; }    bool getColor() const { return color; }
 };

@@ -1,13 +1,14 @@
 #pragma once
 
-#include <cstddef>
 #include <cstdlib>
 #include <utility>
 
 struct Pos {
-    std::size_t x, y; // should always be valid implicitly
+    std::size_t x, y;
 
     bool operator==(const Pos& other) const { return x == other.x && y == other.y; }
+
+    bool inBounds(std::size_t m = 8, std::size_t n = 8) { return x < m && y < n; }
 };
 
 struct Move {

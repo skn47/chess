@@ -1,0 +1,3 @@
+namespace game {
+    void run();
+}

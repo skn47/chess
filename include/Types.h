@@ -3,6 +3,15 @@
 #include <cstdlib>
 #include <utility>
 
+enum class PieceType : std::size_t {
+    PAWN,
+    ROOK,
+    KNIGHT,
+    BISHOP,
+    QUEEN,
+    KING,
+};
+
 struct Pos {
     std::size_t x, y;
 

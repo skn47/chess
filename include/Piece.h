@@ -14,8 +14,9 @@ public:
 
     virtual ~Piece() = default;
 
-    virtual bool canMove(const Move& move, const Board& board) const;  // conditional behavior on board state
+    virtual bool canMove(const Move& move, const Board& board) const = 0;
 
     void setPos(Pos newPos) { pos = newPos; }
-    Pos getPos() const { return pos; }    bool getColor() const { return color; }
+    Pos getPos() const { return pos; }
+    bool getColor() const { return color; }
 };

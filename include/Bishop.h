@@ -4,5 +4,7 @@
 
 class Bishop : public Piece {
 public:
-  bool canMove(const Move& move, const Board& board) const override;
+    using Piece::Piece;
+
+    bool canMove(const Move& move, const Board& board) const override;
 };

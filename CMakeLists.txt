@@ -5,8 +5,18 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_REQUIRED_STANDARD ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-file(GLOB_RECURSE GAME_SOURCES CONFIGURE_DEPENDS "src/*.cpp")
-
-add_executable(chess ${GAME_SOURCES})
+add_executable(chess
+    src/main.cpp
+    src/Game.cpp
+    src/Board.cpp
+    src/Pawn.cpp
+    src/Rook.cpp
+    src/Knight.cpp
+    src/Bishop.cpp
+    src/Queen.cpp
+    src/King.cpp
+)
 
 target_include_directories(chess PRIVATE include)
+
+target_compile_options(chess PRIVATE -Wall -Wextra -Wpedantic)

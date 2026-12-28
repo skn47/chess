@@ -5,32 +5,33 @@
 #include "Queen.h"
 #include "King.h"
 #include "Pawn.h"
+#include "Types.h"
 
 Board::Board() {
     // white
-    (*this)({0, 0}) = std::make_unique<Rook>(Pos{0, 0}, 1);
-    (*this)({1, 0}) = std::make_unique<Knight>(Pos{1, 0}, 1);
-    (*this)({2, 0}) = std::make_unique<Bishop>(Pos{2, 0}, 1);
-    (*this)({3, 0}) = std::make_unique<Queen>(Pos{3, 0}, 1);
-    (*this)({4, 0}) = std::make_unique<King>(Pos{4, 0}, 1);
-    (*this)({5, 0}) = std::make_unique<Bishop>(Pos{5, 0}, 1);
-    (*this)({6, 0}) = std::make_unique<Knight>(Pos{6, 0}, 1);
-    (*this)({7, 0}) = std::make_unique<Rook>(Pos{7, 0}, 1);
+    (*this)({0, 0}) = std::make_unique<Rook>(PieceType::ROOK, 1);
+    (*this)({1, 0}) = std::make_unique<Knight>(PieceType::KNIGHT, 1);
+    (*this)({2, 0}) = std::make_unique<Bishop>(PieceType::BISHOP, 1);
+    (*this)({3, 0}) = std::make_unique<Queen>(PieceType::QUEEN, 1);
+    (*this)({4, 0}) = std::make_unique<King>(PieceType::KING, 1);
+    (*this)({5, 0}) = std::make_unique<Bishop>(PieceType::BISHOP, 1);
+    (*this)({6, 0}) = std::make_unique<Knight>(PieceType::KNIGHT, 1);
+    (*this)({7, 0}) = std::make_unique<Rook>(PieceType::ROOK, 1);
     for (std::size_t x = 0; x < 8; ++x) {
-        (*this)({x, 1}) = std::make_unique<Pawn>(Pos{x, 1}, 1);
+        (*this)({x, 1}) = std::make_unique<Pawn>(PieceType::PAWN, 1);
     }
 
     // black
-    (*this)({0, 7}) = std::make_unique<Rook>(Pos{0, 7}, 0);
-    (*this)({1, 7}) = std::make_unique<Knight>(Pos{1, 7}, 0);
-    (*this)({2, 7}) = std::make_unique<Bishop>(Pos{2, 7}, 0);
-    (*this)({3, 7}) = std::make_unique<Queen>(Pos{3, 7}, 0);
-    (*this)({4, 7}) = std::make_unique<King>(Pos{4, 7}, 0);
-    (*this)({5, 7}) = std::make_unique<Bishop>(Pos{5, 7}, 0);
-    (*this)({6, 7}) = std::make_unique<Knight>(Pos{6, 7}, 0);
-    (*this)({7, 7}) = std::make_unique<Rook>(Pos{7, 7}, 0);
+    (*this)({0, 7}) = std::make_unique<Rook>(PieceType::ROOK, 0);
+    (*this)({1, 7}) = std::make_unique<Knight>(PieceType::KNIGHT, 0);
+    (*this)({2, 7}) = std::make_unique<Bishop>(PieceType::BISHOP, 0);
+    (*this)({3, 7}) = std::make_unique<Queen>(PieceType::QUEEN, 0);
+    (*this)({4, 7}) = std::make_unique<King>(PieceType::KING, 0);
+    (*this)({5, 7}) = std::make_unique<Bishop>(PieceType::BISHOP, 0);
+    (*this)({6, 7}) = std::make_unique<Knight>(PieceType::KNIGHT, 0);
+    (*this)({7, 7}) = std::make_unique<Rook>(PieceType::ROOK, 0);
     for (std::size_t x = 0; x < 8; ++x) {
-        (*this)({x, 6}) = std::make_unique<Pawn>(Pos{x, 6}, 0);
+        (*this)({x, 6}) = std::make_unique<Pawn>(PieceType::PAWN, 0);
     }
 }
 

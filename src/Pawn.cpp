@@ -8,7 +8,7 @@ bool Pawn::canMove(const Move& move, const Board& board) const {
     const Piece* toPiece = board.getPiece(move.to);
     auto [dx, dy] = move.getDeltas();
 
-    if (color && dy <= 0 || !color && dy >= 0) return false;
+    if ((color && dy <= 0) || (!color && dy >= 0)) return false;
 
     // single step
     if (dx == 0 && abs(dy) == 1) {

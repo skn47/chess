@@ -17,7 +17,7 @@ struct Pos {
 
     bool operator==(const Pos& other) const { return x == other.x && y == other.y; }
 
-    bool inBounds(std::size_t m = 8, std::size_t n = 8) { return x < m && y < n; }
+    bool inBounds(std::size_t m = 8, std::size_t n = 8) const { return x < m && y < n; }
 };
 
 struct Move {

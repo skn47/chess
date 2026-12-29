@@ -10,9 +10,9 @@ namespace game {
     namespace {
         constexpr const char* PIECE_SYMBOLS[2][6] = {
             // black
-            { "♟", "♞", "♝", "♜", "♛", "♚" },
+            { "♟", "♜", "♞", "♝", "♛", "♚" },
             // white
-            { "♙", "♘", "♗", "♖", "♕", "♔" }
+            { "♙", "♖", "♘", "♗", "♕", "♔" }
         };
 
         const char* getSymbol(const Piece& piece) {

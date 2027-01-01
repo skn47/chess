@@ -14,7 +14,7 @@ public:
 
     virtual ~Piece() = default;
 
-    virtual bool canMove(const Move& move, const Board& board) const = 0;
+    virtual bool checkMoveGeometry(const Move& move) const = 0;
 
     bool getColor() const { return color; }
     PieceType getType() const { return type; }

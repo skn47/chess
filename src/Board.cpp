@@ -111,7 +111,7 @@ bool Board::isInCheck(bool turn) const {
     return false;
 }
 
-bool Board::isLegalMove(Move move, bool turn) {
+bool Board::isLegalMove(Move move, bool turn) const {
     if (!isPseudoLegalMove(move, turn)) return false;
 
     Pos oldKingPos = kingPos[turn];
@@ -131,7 +131,7 @@ bool Board::isLegalMove(Move move, bool turn) {
     return !selfInCheck;
 }
 
-bool Board::tryMove(Move move, bool turn) {
+bool Board::attemptMove(Move move, bool turn) {
     if (!isLegalMove(move, turn)) {
         return false;
     }
@@ -143,8 +143,4 @@ bool Board::tryMove(Move move, bool turn) {
     (*this)(move.to) = std::move((*this)(move.from));
 
     return true;
-}
-
-GameState Board::getGamestate(bool turn) const {
-
 }

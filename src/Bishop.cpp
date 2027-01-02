@@ -10,8 +10,9 @@ std::vector<Pos> Bishop::getCandidateDestinations(Pos from) const {
     std::vector<Pos> destinations;
     destinations.reserve(13);
 
-    addRayDestinations(
+    addDestinations(
         from,
+        1,
         {{1, 1}, {-1, 1}, {-1, -1}, {1, -1}},
         destinations
     );

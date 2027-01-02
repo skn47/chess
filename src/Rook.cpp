@@ -12,8 +12,9 @@ std::vector<Pos> Rook::getCandidateDestinations(Pos from) const {
     std::vector<Pos> destinations;
     destinations.reserve(14);
 
-    addRayDestinations(
+    addDestinations(
         from,
+        1,
         {{0, 1}, {-1, 0}, {0, -1}, {1, 0}},
         destinations
     );

@@ -12,8 +12,9 @@ std::vector<Pos> Queen::getCandidateDestinations(Pos from) const {
     std::vector<Pos> destinations;
     destinations.reserve(27);
 
-    addRayDestinations(
+    addDestinations(
         from,
+        1,
         {{1, 1}, {-1, 1}, {-1, -1}, {1, -1}, {0, 1}, {-1, 0}, {0, -1}, {1, 0}},
         destinations
     );

@@ -12,12 +12,29 @@ protected:
     PieceType type;
     bool color;
 
+    /*
     void addRayDestinations(Pos from, std::initializer_list<std::pair<int,int>> dirs, std::vector<Pos>& out) const {
         for (auto [dx, dy] : dirs) {
             Pos cur{from.x + dx, from.y + dy};
 
             while (cur.inBounds()) {
                 out.emplace_back(cur);
+
+                cur.x += dx;
+                cur.y += dy;
+            }
+        }
+    }
+    */
+
+    void addDestinations(Pos from, bool isSliding, std::initializer_list<std::pair<int,int>> dirs, std::vector<Pos>& out) const {
+        for (auto [dx, dy] : dirs) {
+            Pos cur{from.x + dx, from.y + dy};
+
+            while (cur.inBounds()) {
+                out.emplace_back(cur);
+
+                if (!isSliding) break;
 
                 cur.x += dx;
                 cur.y += dy;

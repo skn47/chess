@@ -27,12 +27,19 @@ std::vector<Pos> Pawn::getCandidateDestinations(Pos from) const {
     std::vector<Pos> destinations;
     destinations.reserve(4);
 
+    int dir = color ? 1 : -1;
+    std::size_t startRank = color ? 1 : 6;
+
     addDestinations(
         from,
         0,
-        {{0, 1}, {0, 2}, {-1, 1}, {1, 1}},
+        {{0, dir}, {-1, dir}, {1, dir}},
         destinations
     );
+
+    if (from.y == startRank) {
+        addDestinations(from, 0, {{0, 2 * dir}}, destinations);
+    }
 
     return destinations;
 }

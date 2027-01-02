@@ -98,7 +98,7 @@ namespace game {
                     continue;
                 }
 
-                if (board.tryMove({from, to}, turn)) {
+                if (board.attemptMove({from, to}, turn)) {
                     return true;
                 }
 

@@ -144,3 +144,25 @@ bool Board::attemptMove(Move move, bool turn) {
 
     return true;
 }
+
+// wtf
+bool Board::hasLegalMoves(bool turn) const {
+    for (std::size_t y = 0; y < 8; ++y) {
+        for (std::size_t x = 0; x < 8; ++x) {
+            Pos from{x, y};
+            const Piece* piece = getPiece(from);
+
+            if (!piece || piece->getColor() != turn) continue;
+
+            for (auto to : piece->getCandidateDestinations(from)) {
+                Move move{from, to};
+
+                if (isLegalMove(move, turn)) {
+                    return true;
+                }
+            }
+        }
+    }
+
+    return false;
+}

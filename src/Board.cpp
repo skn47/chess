@@ -140,7 +140,13 @@ bool Board::attemptMove(Move move, bool turn) {
         kingPos[turn] = move.to;
     }
 
+    bool pawnMove = getPiece(move.from)->getType() == PieceType::PAWN;
+    bool capture = getPiece(move.to) != nullptr;
+
     (*this)(move.to) = std::move((*this)(move.from));
+
+    if (pawnMove || capture) halfMoveClock = 0;
+    else ++halfMoveClock;
 
     return true;
 }
@@ -165,4 +171,70 @@ bool Board::hasLegalMoves(bool turn) const {
     }
 
     return false;
+}
+
+// k v k, k+b v k, k+n v k, k+b v k+b, k+b v k+n
+bool Board::isInsufficientMaterial() const {
+    int whiteKnights = 0, blackKnights = 0;
+    int whiteBishops = 0, blackBishops = 0;
+    bool whiteBishopSquareColor = false, blackBishopSquareColor = false;
+
+    for (std::size_t y = 0; y < 8; ++y) {
+        for (std::size_t x = 0; x < 8; ++x) {
+            const Piece* piece = getPiece({x, y});
+            if (!piece) continue;
+
+            PieceType type = piece->getType();
+
+            if (type == PieceType::PAWN || type == PieceType::ROOK || type == PieceType::QUEEN) return false;
+
+            bool isWhite = piece->getColor();
+
+            if (type == PieceType::KNIGHT) {
+                isWhite ? ++whiteKnights : ++blackKnights;
+            }
+            else if (type == PieceType::BISHOP) {
+                if (isWhite) {
+                    ++whiteBishops;
+                    whiteBishopSquareColor = (x + y) % 2;
+                }
+                else {
+                    ++blackBishops;
+                    blackBishopSquareColor = (x + y) % 2;
+                }
+            }
+        }
+    }
+
+    int totalMinors = whiteKnights + blackKnights + whiteBishops + blackBishops;
+
+    // k v k or k + minor v k
+    if (totalMinors <= 1) return true;
+
+    if (totalMinors == 2 && whiteBishops == 1 && blackBishops == 1) {
+        return whiteBishopSquareColor == blackBishopSquareColor;
+    }
+
+    return false;
+}
+
+// game state precedence: checkmate / stalemate > automatic rule based draws e.g. insufficient material, fifty move rule, threefold repitition, ongoing
+GameState Board::getGamestate(bool turn) const {
+    if (!hasLegalMoves(turn)) {
+        if (!isInCheck(turn)) {
+            return turn ? GameState::BLACK_WINS_CHECKMATE : GameState::WHITE_WINS_CHECKMATE;
+        }
+
+        return GameState::DRAW_STALEMATE;
+    }
+
+    if (isInsufficientMaterial()) {
+        return GameState::DRAW_INSUFFICIENT_MATERIAL;
+    }
+
+    if (halfMoveClock >= 100) {
+        return GameState::DRAW_FIFTY_MOVE_RULE;
+    }
+
+    return GameState::ONGOING;
 }

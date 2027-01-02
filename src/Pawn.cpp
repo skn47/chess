@@ -22,3 +22,22 @@ bool Pawn::checkMoveGeometry(const Move& move) const {
 
     return false;
 }
+
+std::vector<Pos> Pawn::getCandidateDestinations(Pos from) const {
+    std::vector<Pos> destinations;
+    destinations.reserve(4);
+
+    constexpr int dirs[4][2] = {
+        {0, 1}, {0, 2}, {-1, 1}, {1, 1}
+    };
+
+    for (auto [dx, dy] : dirs) {
+        Pos cur{from.x + dx, from.y + dy};
+
+        if (cur.inBounds()) {
+            destinations.emplace_back(cur);
+        }
+    }
+
+    return destinations;
+}

@@ -5,3 +5,16 @@ bool Bishop::checkMoveGeometry(const Move& move) const {
 
     return abs(dx) == abs(dy);
 }
+
+std::vector<Pos> Bishop::getCandidateDestinations(Pos from) const {
+    std::vector<Pos> destinations;
+    destinations.reserve(13);
+
+    addRayDestinations(
+        from,
+        {{1, 1}, {-1, 1}, {-1, -1}, {1, -1}},
+        destinations
+    );
+
+    return destinations;
+}

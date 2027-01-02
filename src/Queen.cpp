@@ -7,3 +7,16 @@ bool Queen::checkMoveGeometry(const Move& move) const {
 
     return true;
 }
+
+std::vector<Pos> Queen::getCandidateDestinations(Pos from) const {
+    std::vector<Pos> destinations;
+    destinations.reserve(27);
+
+    addRayDestinations(
+        from,
+        {{1, 1}, {-1, 1}, {-1, -1}, {1, -1}, {0, 1}, {-1, 0}, {0, -1}, {1, 0}},
+        destinations
+    );
+
+    return destinations;
+}

@@ -3,20 +3,31 @@
 #include <memory>
 
 #include "Piece.h"
+#include "Types.h"
 
-// use board to manage lifecycles of pieces + reading board for potential moves
 class Board {
 private:
-  std::unique_ptr<Piece> grid[8][8];
+    // !!!!!!!!!!!!!!!!!!!!! fix this later not thread safe
+    mutable std::unique_ptr<Piece> grid[8][8];
+    mutable Pos kingPos[2];
 
-  std::unique_ptr<Piece>& operator()(Pos pos) { return grid[7 - pos.y][pos.x]; }
+    bool pathIsClear(Pos from, Pos to) const;
+    bool isPseudoLegalMove(Move move, bool turn) const;
+    bool isInCheck(bool turn) const;
+    bool isLegalMove(Move move, bool turn) const;
+
+    bool hasLegalMoves(bool turn) const;
+
+    std::unique_ptr<Piece>& operator()(Pos pos) { return grid[7 - pos.y][pos.x]; }
+    std::unique_ptr<Piece>& operator()(Pos pos) const { return grid[7 - pos.y][pos.x]; }
 
 public:
     Board(); // set starting pieces
 
-    bool pathIsClear(Pos from, Pos to) const; // ray marching on sliding pieces i.e. queen, rook, bishop
+    const Piece* getPiece(Pos pos) const { return pos.inBounds() ? grid[7 - pos.y][pos.x].get() : nullptr; }
 
-    const Piece* getPiece(Pos pos) const { return pos.inBounds() ? grid[7 - pos.y][pos.x].get() : nullptr; } // read-only reference to piece for display
+    bool attemptMove(Move move, bool turn);
 
-    bool tryMove(Move move, bool turn);
+    // todo
+    GameState getGamestate(bool turn) const { return GameState::ONGOING; };
 };

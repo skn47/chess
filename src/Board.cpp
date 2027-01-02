@@ -1,4 +1,5 @@
 #include "Board.h"
+#include "Piece.h"
 #include "Rook.h"
 #include "Knight.h"
 #include "Bishop.h"
@@ -33,6 +34,9 @@ Board::Board() {
     for (std::size_t x = 0; x < 8; ++x) {
         (*this)({x, 6}) = std::make_unique<Pawn>(PieceType::PAWN, 0);
     }
+
+    kingPos[0] = {4, 7};
+    kingPos[1] = {4, 0};
 }
 
 bool Board::pathIsClear(Pos from, Pos to) const {
@@ -55,22 +59,110 @@ bool Board::pathIsClear(Pos from, Pos to) const {
     return true;
 }
 
-bool Board::tryMove(Move move, bool turn) {
-    Pos fromPos = move.from, toPos = move.to;
+bool Board::isPseudoLegalMove(Move move, bool turn) const {
+    if (!move.from.inBounds() || !move.to.inBounds()) return false;
 
-    if (!fromPos.inBounds() || !toPos.inBounds()) return false;
+    const Piece* fromPiece = (*this)(move.from).get();
+    const Piece* toPiece = (*this)(move.to).get();
 
-    std::unique_ptr<Piece>& fromPiece = (*this)(fromPos);
-    std::unique_ptr<Piece>& toPiece = (*this)(toPos);
-
-    if (!fromPiece || fromPiece->getColor() != turn) return false;
-
-    if (fromPiece->canMove(move, *this)) {
-        toPiece = std::move(fromPiece);
-
-        return true;
-    }
-    else {
+    if (!fromPiece || fromPiece->getColor() != turn) {
         return false;
     }
+    if (toPiece && toPiece->getColor() == turn) {
+        return false;
+    }
+    if (!fromPiece->checkMoveGeometry(move)) {
+        return false;
+    }
+
+    PieceType type = fromPiece->getType();
+
+    // come back to this
+    if (type == PieceType::PAWN) {
+        bool isDiagonal = (move.from.x != move.to.x);
+        bool hasEnemy = (toPiece != nullptr);
+
+        if (isDiagonal != hasEnemy) {
+            return false;
+        }
+    }
+    if (type != PieceType::KNIGHT && !pathIsClear(move.from, move.to)) {
+        return false;
+    }
+
+    return true;
+}
+
+bool Board::isInCheck(bool turn) const {
+    Pos curKingPos = kingPos[turn];
+    bool enemyColor = !turn;
+
+    for (std::size_t y = 0; y < 8; ++y) {
+        for (std::size_t x = 0; x < 8; ++x) {
+            Pos from{x, y};
+            const Piece* piece = (*this)(from).get();
+
+            if (piece && piece->getColor() == enemyColor && isPseudoLegalMove({from, curKingPos}, enemyColor)) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
+bool Board::isLegalMove(Move move, bool turn) const {
+    if (!isPseudoLegalMove(move, turn)) return false;
+
+    Pos oldKingPos = kingPos[turn];
+    if ((*this)(move.from)->getType() == PieceType::KING) {
+        kingPos[turn] = move.to;
+    }
+
+    std::unique_ptr<Piece> captured = std::move((*this)(move.to));
+    (*this)(move.to) = std::move((*this)(move.from));
+
+    bool selfInCheck = isInCheck(turn);
+
+    (*this)(move.from) = std::move((*this)(move.to));
+    (*this)(move.to) = std::move(captured);
+    kingPos[turn] = oldKingPos;
+
+    return !selfInCheck;
+}
+
+bool Board::attemptMove(Move move, bool turn) {
+    if (!isLegalMove(move, turn)) {
+        return false;
+    }
+
+    if ((*this)(move.from)->getType() == PieceType::KING) {
+        kingPos[turn] = move.to;
+    }
+
+    (*this)(move.to) = std::move((*this)(move.from));
+
+    return true;
+}
+
+// wtf
+bool Board::hasLegalMoves(bool turn) const {
+    for (std::size_t y = 0; y < 8; ++y) {
+        for (std::size_t x = 0; x < 8; ++x) {
+            Pos from{x, y};
+            const Piece* piece = getPiece(from);
+
+            if (!piece || piece->getColor() != turn) continue;
+
+            for (auto to : piece->getCandidateDestinations(from)) {
+                Move move{from, to};
+
+                if (isLegalMove(move, turn)) {
+                    return true;
+                }
+            }
+        }
+    }
+
+    return false;
 }

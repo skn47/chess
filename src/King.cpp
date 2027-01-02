@@ -1,15 +1,23 @@
 #include "King.h"
-#include "Board.h"
 
-bool King::canMove(const Move& move, const Board& board) const  {
-    if (!move.hasMoved()) return false;
-
-    const Piece* toPiece = board.getPiece(move.to);
+bool King::checkMoveGeometry(const Move& move) const  {
     auto [dx, dy] = move.getDeltas();
-
-    if (toPiece && toPiece->getColor() == color) return false;
 
     bool movedByOne = (abs(dx) <= 1) && (abs(dy) <= 1);
 
     return movedByOne;
+}
+
+std::vector<Pos> King::getCandidateDestinations(Pos from) const {
+    std::vector<Pos> destinations;
+    destinations.reserve(8);
+
+    addDestinations(
+        from,
+        0,
+        {{1, 1}, {-1, 1}, {-1, -1}, {1, -1}, {0, 1}, {-1, 0}, {0, -1}, {1, 0}},
+        destinations
+    );
+
+    return destinations;
 }

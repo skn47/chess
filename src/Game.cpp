@@ -5,6 +5,7 @@
 
 #include "Game.h"
 #include "Board.h"
+#include "Types.h"
 
 namespace game {
     namespace {
@@ -97,7 +98,7 @@ namespace game {
                     continue;
                 }
 
-                if (board.tryMove({from, to}, turn)) {
+                if (board.attemptMove({from, to}, turn)) {
                     return true;
                 }
 
@@ -109,9 +110,15 @@ namespace game {
     void run() {
         Board board;
         bool turn = 1;
+        GameState state = GameState::ONGOING;
 
-        while (true) {
+        while (state == GameState::ONGOING) {
             render(board);
+
+            state = board.getGamestate(turn);
+            if (state != GameState::ONGOING) {
+                break;
+            }
 
             if (!processTurn(board, turn)) {
                 break;

@@ -1,16 +1,21 @@
 #include "Bishop.h"
-#include "Board.h"
 
-bool Bishop::canMove(const Move& move, const Board& board) const {
-    if (!move.hasMoved()) return false;
-
-    Pos fromPos = move.from, toPos = move.to;
-    const Piece* toPiece = board.getPiece(move.to);
+bool Bishop::checkMoveGeometry(const Move& move) const {
     auto [dx, dy] = move.getDeltas();
 
-    if (toPiece && toPiece->getColor() == color) return false;
+    return abs(dx) == abs(dy);
+}
 
-    if (abs(dx) != abs(dy)) return false;
+std::vector<Pos> Bishop::getCandidateDestinations(Pos from) const {
+    std::vector<Pos> destinations;
+    destinations.reserve(13);
 
-    return board.pathIsClear(fromPos, toPos);
+    addDestinations(
+        from,
+        1,
+        {{1, 1}, {-1, 1}, {-1, -1}, {1, -1}},
+        destinations
+    );
+
+    return destinations;
 }
